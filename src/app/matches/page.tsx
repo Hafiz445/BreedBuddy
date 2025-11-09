@@ -2,9 +2,23 @@
 "use client";
 
 import { PetCard } from "@/components/pet-card";
-import { PetFilters } from "@/components/pet-filters";
 import { placeholderImages } from "@/lib/data";
 import type { Pet } from "@/lib/types";
+import dynamic from 'next/dynamic';
+import { Skeleton } from "@/components/ui/skeleton";
+
+const PetFilters = dynamic(() => import('@/components/pet-filters').then(mod => mod.PetFilters), { 
+  ssr: false,
+  loading: () => (
+    <div className="space-y-4">
+      <Skeleton className="h-10 w-full" />
+      <Skeleton className="h-10 w-full" />
+      <Skeleton className="h-10 w-full" />
+      <Skeleton className="h-10 w-full" />
+    </div>
+  )
+});
+
 
 // Exclude user's own pets for matching
 const potentialMatches = placeholderImages.filter(p => !['1', '2'].includes(p.id)) as Pet[];
