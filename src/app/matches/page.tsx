@@ -5,7 +5,6 @@ import { PetCard } from "@/components/pet-card";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Slider } from "@/components/ui/slider";
 import { placeholderImages } from "@/lib/data";
 import type { Pet } from "@/lib/types";
 import { useEffect, useState } from "react";
@@ -17,6 +16,7 @@ const potentialMatches = placeholderImages.filter(p => !['1', '2'].includes(p.id
 
 export default function MatchesPage() {
   const [mounted, setMounted] = useState(false);
+  const [proximity, setProximity] = useState(50);
 
   useEffect(() => {
     setMounted(true);
@@ -75,9 +75,16 @@ export default function MatchesPage() {
           </div>
           <div className="space-y-2">
             <label className="text-sm font-medium">Proximity</label>
-            {mounted ? <Slider defaultValue={[50]} max={100} step={5} /> : <div className="h-5 w-full rounded-full bg-secondary mt-2 mb-2" />}
+            <Input 
+              type="range" 
+              min="0" 
+              max="100" 
+              value={proximity} 
+              onChange={(e) => setProximity(Number(e.target.value))}
+              className="w-full" 
+            />
             <div className="text-center text-xs text-muted-foreground">
-              Within 50 miles
+              Within {proximity} miles
             </div>
           </div>
           <Button className="w-full">Apply Filters</Button>
