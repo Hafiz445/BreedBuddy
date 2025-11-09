@@ -1,0 +1,81 @@
+import { PetCard } from "@/components/pet-card";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Slider } from "@/components/ui/slider";
+import { placeholderImages } from "@/lib/data";
+import type { Pet } from "@/lib/types";
+
+// Exclude user's own pets for matching
+const potentialMatches = placeholderImages.filter(p => !['1', '2'].includes(p.id)) as Pet[];
+
+export default function MatchesPage() {
+  return (
+    <div className="grid gap-6 md:grid-cols-[240px_1fr]">
+      <Card className="shadow-md">
+        <CardHeader>
+          <CardTitle>Filters</CardTitle>
+          <CardDescription>Refine your search for the perfect match.</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-6">
+          <div className="space-y-2">
+            <label className="text-sm font-medium">Species</label>
+            <Select>
+              <SelectTrigger>
+                <SelectValue placeholder="Select species" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="dog">Dog</SelectItem>
+                <SelectItem value="cat">Cat</SelectItem>
+                <SelectItem value="bird">Bird</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+          <div className="space-y-2">
+            <label className="text-sm font-medium">Breed</label>
+            <Select>
+              <SelectTrigger>
+                <SelectValue placeholder="Select breed" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="golden-retriever">Golden Retriever</SelectItem>
+                <SelectItem value="siamese">Siamese</SelectItem>
+                <SelectItem value="macaw">Macaw</SelectItem>
+                <SelectItem value="german-shepherd">German Shepherd</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+          <div className="space-y-2">
+            <label className="text-sm font-medium">Age Range</label>
+            <Slider defaultValue={[1, 10]} max={15} step={1} />
+            <div className="flex justify-between text-xs text-muted-foreground">
+              <span>1 yr</span>
+              <span>15 yrs</span>
+            </div>
+          </div>
+          <div className="space-y-2">
+            <label className="text-sm font-medium">Proximity</label>
+            <Slider defaultValue={[50]} max={100} step={5} />
+            <div className="text-center text-xs text-muted-foreground">
+              Within 50 miles
+            </div>
+          </div>
+          <Button className="w-full">Apply Filters</Button>
+        </CardContent>
+      </Card>
+      <div>
+        <div className="mb-4">
+            <h1 className="text-3xl font-bold tracking-tight font-headline">Potential Matches</h1>
+            <p className="text-muted-foreground">
+                Showing {potentialMatches.length} available pets.
+            </p>
+        </div>
+        <div className="grid gap-6 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {potentialMatches.map((pet) => (
+            <PetCard key={pet.id} pet={pet} />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}

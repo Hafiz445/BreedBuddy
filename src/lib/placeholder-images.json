@@ -1,3 +1,52 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "1",
+      "description": "A happy golden retriever puppy.",
+      "imageUrl": "https://images.unsplash.com/photo-1687425961065-46efeb465c66?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkb2clMjBwdXBweXxlbnwwfHx8fDE3NjI2NjYzNTR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dog puppy"
+    },
+    {
+      "id": "2",
+      "description": "A serene siamese cat.",
+      "imageUrl": "https://images.unsplash.com/photo-1741669625874-b5275957e088?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjYXQlMjBzaWFtZXNlfGVufDB8fHx8MTc2MjcxMjcyN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cat siamese"
+    },
+    {
+      "id": "3",
+      "description": "A colorful macaw parrot.",
+      "imageUrl": "https://images.unsplash.com/photo-1642700055595-7ca010fbd18b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxiaXJkJTIwbWFjYXd8ZW58MHx8fHwxNzYyNzEyNzI3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "bird macaw"
+    },
+    {
+      "id": "4",
+      "description": "A woman smiling.",
+      "imageUrl": "https://images.unsplash.com/photo-1692736475357-7c18bfbb808b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8d29tYW4lMjBzbWlsaW5nfGVufDB8fHx8MTc2MjYxODYyOXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman smiling"
+    },
+    {
+      "id": "5",
+      "description": "A fluffy tabby cat looking curious.",
+      "imageUrl": "https://images.unsplash.com/photo-1683047482345-360f43d3fcf0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjYXQlMjB0YWJieXxlbnwwfHx8fDE3NjI3MTI3Mjd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cat tabby"
+    },
+    {
+      "id": "6",
+      "description": "A group of dogs playing in a park.",
+      "imageUrl": "https://images.unsplash.com/photo-1689202067146-7854a4d4ba41?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxkb2dzJTIwcGxheWluZ3xlbnwwfHx8fDE3NjI3MTI3Mjd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dogs playing"
+    },
+    {
+      "id": "7",
+      "description": "Newborn puppies in a basket.",
+      "imageUrl": "https://images.unsplash.com/photo-1651102130118-02901b68b196?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxuZXdib3JuJTIwcHVwcGllc3xlbnwwfHx8fDE3NjI3MTI3Mjd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "newborn puppies"
+    },
+    {
+      "id": "8",
+      "description": "A profile shot of a German Shepherd.",
+      "imageUrl": "https://images.unsplash.com/photo-1606391274572-0592a009f2de?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkb2clMjBzaGVwaGVyZHxlbnwwfHx8fDE3NjI3MTI3Mjd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dog shepherd"
+    }
+  ]
 }
