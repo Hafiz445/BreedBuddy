@@ -14,6 +14,7 @@ export function PetCard({ pet }: PetCardProps) {
     <Card className="overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
       <Link href="#">
         <div className="aspect-w-16 aspect-h-9">
+          {pet.photoUrl && (
             <Image
                 src={pet.photoUrl}
                 alt={`Photo of ${pet.name}`}
@@ -22,6 +23,7 @@ export function PetCard({ pet }: PetCardProps) {
                 height={300}
                 className="object-cover w-full h-48"
             />
+          )}
         </div>
         <CardHeader>
           <CardTitle className="flex items-center justify-between">
