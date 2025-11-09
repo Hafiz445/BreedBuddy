@@ -67,14 +67,16 @@ export default function ProfilePage() {
             <CardContent className="grid gap-6 md:grid-cols-2">
                 {sampleUser.pets.map(pet => (
                     <Card key={pet.id} className="overflow-hidden shadow-md">
-                        <Image 
-                            src={pet.photoUrl}
-                            alt={pet.name}
-                            data-ai-hint={pet.photoHint}
-                            width={400}
-                            height={200}
-                            className="w-full h-40 object-cover"
-                        />
+                        {pet.photoUrl && (
+                            <Image 
+                                src={pet.photoUrl}
+                                alt={pet.name}
+                                data-ai-hint={pet.photoHint}
+                                width={400}
+                                height={200}
+                                className="w-full h-40 object-cover"
+                            />
+                        )}
                         <CardHeader>
                             <CardTitle className="font-headline flex items-center justify-between">
                                 {pet.name}
