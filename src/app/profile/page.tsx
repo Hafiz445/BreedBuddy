@@ -1,3 +1,6 @@
+
+"use client";
+
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -6,8 +9,24 @@ import { sampleMissions, sampleUser } from "@/lib/data";
 import { Award, Mail, PawPrint, PlusCircle } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { useState } from "react";
+import { Input } from "@/components/ui/input";
 
 export default function ProfilePage() {
+  const [isEditing, setIsEditing] = useState(false);
+  const [name, setName] = useState(sampleUser.name);
+  const [email, setEmail] = useState(sampleUser.email);
+
+  const handleEditToggle = () => {
+    setIsEditing(!isEditing);
+  };
+
+  const handleSave = () => {
+    // Here you would typically save the data to a backend
+    console.log("Saving:", { name, email });
+    setIsEditing(false);
+  };
+
   return (
     <div className="grid gap-8 md:grid-cols-3">
         <div className="md:col-span-1 space-y-8">
@@ -17,11 +36,22 @@ export default function ProfilePage() {
                         <AvatarImage src={sampleUser.avatarUrl} data-ai-hint={sampleUser.avatarHint} alt={sampleUser.name} />
                         <AvatarFallback>{sampleUser.name.charAt(0)}</AvatarFallback>
                     </Avatar>
-                    <CardTitle className="text-2xl font-headline">{sampleUser.name}</CardTitle>
-                    <CardDescription className="flex items-center gap-2"><Mail className="w-4 h-4"/>{sampleUser.email}</CardDescription>
+                    {isEditing ? (
+                        <div className="space-y-2 text-center">
+                            <Input value={name} onChange={(e) => setName(e.target.value)} className="text-center text-2xl font-headline font-bold h-auto p-0 border-0" />
+                            <Input value={email} onChange={(e) => setEmail(e.target.value)} className="text-center" />
+                        </div>
+                    ) : (
+                        <>
+                            <CardTitle className="text-2xl font-headline">{name}</CardTitle>
+                            <CardDescription className="flex items-center gap-2"><Mail className="w-4 h-4"/>{email}</CardDescription>
+                        </>
+                    )}
                 </CardHeader>
                 <CardContent className="text-center">
-                    <Button>Edit Profile</Button>
+                    <Button onClick={isEditing ? handleSave : handleEditToggle}>
+                        {isEditing ? "Save Changes" : "Edit Profile"}
+                    </Button>
                 </CardContent>
             </Card>
 
