@@ -1,3 +1,5 @@
+"use client";
+
 import { PetCard } from "@/components/pet-card";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -5,11 +7,19 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Slider } from "@/components/ui/slider";
 import { placeholderImages } from "@/lib/data";
 import type { Pet } from "@/lib/types";
+import { useEffect, useState } from "react";
 
 // Exclude user's own pets for matching
 const potentialMatches = placeholderImages.filter(p => !['1', '2'].includes(p.id)) as Pet[];
 
 export default function MatchesPage() {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+
   return (
     <div className="grid gap-6 md:grid-cols-[240px_1fr]">
       <Card className="shadow-md">
@@ -20,34 +30,38 @@ export default function MatchesPage() {
         <CardContent className="space-y-6">
           <div className="space-y-2">
             <label className="text-sm font-medium">Species</label>
-            <Select>
-              <SelectTrigger>
-                <SelectValue placeholder="Select species" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="dog">Dog</SelectItem>
-                <SelectItem value="cat">Cat</SelectItem>
-                <SelectItem value="bird">Bird</SelectItem>
-              </SelectContent>
-            </Select>
+            {mounted ? (
+              <Select>
+                <SelectTrigger>
+                  <SelectValue placeholder="Select species" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="dog">Dog</SelectItem>
+                  <SelectItem value="cat">Cat</SelectItem>
+                  <SelectItem value="bird">Bird</SelectItem>
+                </SelectContent>
+              </Select>
+            ) : <div className="h-10 w-full rounded-md border bg-background" />}
           </div>
           <div className="space-y-2">
             <label className="text-sm font-medium">Breed</label>
-            <Select>
-              <SelectTrigger>
-                <SelectValue placeholder="Select breed" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="golden-retriever">Golden Retriever</SelectItem>
-                <SelectItem value="siamese">Siamese</SelectItem>
-                <SelectItem value="macaw">Macaw</SelectItem>
-                <SelectItem value="german-shepherd">German Shepherd</SelectItem>
-              </SelectContent>
-            </Select>
+            {mounted ? (
+              <Select>
+                <SelectTrigger>
+                  <SelectValue placeholder="Select breed" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="golden-retriever">Golden Retriever</SelectItem>
+                  <SelectItem value="siamese">Siamese</SelectItem>
+                  <SelectItem value="macaw">Macaw</SelectItem>
+                  <SelectItem value="german-shepherd">German Shepherd</SelectItem>
+                </SelectContent>
+              </Select>
+            ) : <div className="h-10 w-full rounded-md border bg-background" />}
           </div>
           <div className="space-y-2">
             <label className="text-sm font-medium">Age Range</label>
-            <Slider defaultValue={[1, 10]} max={15} step={1} />
+            {mounted ? <Slider defaultValue={[1, 10]} max={15} step={1} /> : <div className="h-5 w-full rounded-full bg-secondary mt-2 mb-2" /> }
             <div className="flex justify-between text-xs text-muted-foreground">
               <span>1 yr</span>
               <span>15 yrs</span>
@@ -55,7 +69,7 @@ export default function MatchesPage() {
           </div>
           <div className="space-y-2">
             <label className="text-sm font-medium">Proximity</label>
-            <Slider defaultValue={[50]} max={100} step={5} />
+            {mounted ? <Slider defaultValue={[50]} max={100} step={5} /> : <div className="h-5 w-full rounded-full bg-secondary mt-2 mb-2" />}
             <div className="text-center text-xs text-muted-foreground">
               Within 50 miles
             </div>
