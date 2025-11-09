@@ -1,3 +1,4 @@
+
 "use client";
 
 import { PetCard } from "@/components/pet-card";
@@ -8,6 +9,8 @@ import { Slider } from "@/components/ui/slider";
 import { placeholderImages } from "@/lib/data";
 import type { Pet } from "@/lib/types";
 import { useEffect, useState } from "react";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
 // Exclude user's own pets for matching
 const potentialMatches = placeholderImages.filter(p => !['1', '2'].includes(p.id)) as Pet[];
@@ -60,11 +63,14 @@ export default function MatchesPage() {
             ) : <div className="h-10 w-full rounded-md border bg-background" />}
           </div>
           <div className="space-y-2">
-            <label className="text-sm font-medium">Age Range</label>
-            {mounted ? <Slider defaultValue={[1, 10]} max={15} step={1} /> : <div className="h-5 w-full rounded-full bg-secondary mt-2 mb-2" /> }
-            <div className="flex justify-between text-xs text-muted-foreground">
-              <span>1 yr</span>
-              <span>15 yrs</span>
+            <Label>Age Range (years)</Label>
+            <div className="flex items-center gap-2">
+                <div className="w-1/2">
+                    <Input type="number" placeholder="Min" className="w-full" min="0" />
+                </div>
+                <div className="w-1/2">
+                    <Input type="number" placeholder="Max" className="w-full" min="0" />
+                </div>
             </div>
           </div>
           <div className="space-y-2">
