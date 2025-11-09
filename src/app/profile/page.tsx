@@ -6,16 +6,18 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { sampleMissions, sampleUser } from "@/lib/data";
-import { Award, Mail, PawPrint, PlusCircle } from "lucide-react";
+import { Award, Mail, PawPrint } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 import { useState } from "react";
 import { Input } from "@/components/ui/input";
+import { AddPetDialog } from "@/components/add-pet-dialog";
+import type { Pet } from "@/lib/types";
 
 export default function ProfilePage() {
   const [isEditing, setIsEditing] = useState(false);
   const [name, setName] = useState(sampleUser.name);
   const [email, setEmail] = useState(sampleUser.email);
+  const [pets, setPets] = useState(sampleUser.pets);
 
   const handleEditToggle = () => {
     setIsEditing(!isEditing);
@@ -25,6 +27,15 @@ export default function ProfilePage() {
     // Here you would typically save the data to a backend
     console.log("Saving:", { name, email });
     setIsEditing(false);
+  };
+  
+  const handleAddPet = (newPet: Omit<Pet, 'id' | 'photoHint'> & { photoUrl: string }) => {
+    const petToAdd: Pet = {
+        ...newPet,
+        id: `pet${pets.length + 1}`,
+        photoHint: `${newPet.species} ${newPet.breed}`.toLowerCase(),
+    };
+    setPets(prevPets => [...prevPets, petToAdd]);
   };
 
   return (
@@ -89,13 +100,10 @@ export default function ProfilePage() {
                     <CardTitle>My Pets</CardTitle>
                     <CardDescription>Manage your pet profiles.</CardDescription>
                 </div>
-                <Button size="sm">
-                    <PlusCircle className="w-4 h-4 mr-2" />
-                    Add Pet
-                </Button>
+                <AddPetDialog onAddPet={handleAddPet} />
             </CardHeader>
             <CardContent className="grid gap-6 md:grid-cols-2">
-                {sampleUser.pets.map(pet => (
+                {pets.map(pet => (
                     <Card key={pet.id} className="overflow-hidden shadow-md">
                         {pet.photoUrl && (
                             <Image 
