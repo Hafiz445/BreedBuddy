@@ -84,6 +84,15 @@
           "description": "User's email address.",
           "format": "email"
         },
+        "userType": {
+          "type": "string",
+          "description": "The type of user.",
+          "enum": [
+            "Pet Owner",
+            "Store Owner",
+            "Service Provider"
+          ]
+        },
         "pets": {
           "type": "array",
           "description": "References to Pets owned by the user. (Relationship: User 1:N Pet)",
@@ -106,7 +115,8 @@
       "required": [
         "id",
         "name",
-        "email"
+        "email",
+        "userType"
       ]
     },
     "Pet": {

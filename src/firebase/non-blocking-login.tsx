@@ -4,8 +4,9 @@ import {
   signInAnonymously,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
-  // Assume getAuth and app are initialized elsewhere
 } from 'firebase/auth';
+import { Firestore, doc, setDoc } from 'firebase/firestore';
+import { setDocumentNonBlocking } from './non-blocking-updates';
 
 /** Initiate anonymous sign-in (non-blocking). */
 export function initiateAnonymousSignIn(authInstance: Auth): void {
@@ -15,11 +16,35 @@ export function initiateAnonymousSignIn(authInstance: Auth): void {
 }
 
 /** Initiate email/password sign-up (non-blocking). */
-export function initiateEmailSignUp(authInstance: Auth, email: string, password: string): void {
+export function initiateEmailSignUp(
+  authInstance: Auth, 
+  email: string, 
+  password: string, 
+  name: string, 
+  userType: string,
+  firestore: Firestore
+): void {
   // CRITICAL: Call createUserWithEmailAndPassword directly. Do NOT use 'await createUserWithEmailAndPassword(...)'.
-  createUserWithEmailAndPassword(authInstance, email, password);
+  createUserWithEmailAndPassword(authInstance, email, password)
+    .then(credential => {
+      const userRef = doc(firestore, 'users', credential.user.uid);
+      const userData = {
+        id: credential.user.uid,
+        name: name,
+        email: email,
+        userType: userType,
+      };
+      // Use non-blocking write
+      setDocumentNonBlocking(userRef, userData, { merge: true });
+    })
+    .catch(error => {
+      // Error during user creation is already handled globally by onAuthStateChanged,
+      // but you could add specific UI feedback here if needed, without using toasts for permission errors.
+      console.error("Sign up error:", error);
+    });
   // Code continues immediately. Auth state change is handled by onAuthStateChanged listener.
 }
+
 
 /** Initiate email/password sign-in (non-blocking). */
 export function initiateEmailSignIn(authInstance: Auth, email: string, password: string): void {
