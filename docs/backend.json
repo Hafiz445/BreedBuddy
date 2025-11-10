@@ -1,0 +1,287 @@
+{
+  "entities": {
+    "MarketplaceItem": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "MarketplaceItem",
+      "type": "object",
+      "description": "Represents an item listed on the marketplace.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the marketplace item."
+        },
+        "type": {
+          "type": "string",
+          "description": "The type of marketplace item (e.g., 'Accessories/Supplies', 'Local Pet Services', 'Adoption/Rehoming')."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the listing."
+        },
+        "description": {
+          "type": "string",
+          "description": "Detailed description of the item or service."
+        },
+        "price": {
+          "type": "number",
+          "description": "Price of the item or service."
+        },
+        "location": {
+          "type": "string",
+          "description": "Location where the item is available or the service is provided."
+        },
+        "imageUrls": {
+          "type": "array",
+          "description": "URLs of the images associated with the listing, stored in Firebase Storage.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "sellerId": {
+          "type": "string",
+          "description": "Reference to the User who created the listing. (Relationship: User 1:N MarketplaceItem)"
+        },
+        "contactInfo": {
+          "type": "string",
+          "description": "Contact information for the seller (e.g., phone number, email)."
+        },
+        "petSpeciesFocus": {
+          "type": "array",
+          "description": "Pet species that the listing is focused on (Dog/Cat/Bird/All)",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "title",
+        "description",
+        "price",
+        "location",
+        "imageUrls",
+        "sellerId",
+        "contactInfo"
+      ]
+    },
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user of the BreedBuddy application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user."
+        },
+        "name": {
+          "type": "string",
+          "description": "User's name."
+        },
+        "email": {
+          "type": "string",
+          "description": "User's email address.",
+          "format": "email"
+        },
+        "pets": {
+          "type": "array",
+          "description": "References to Pets owned by the user. (Relationship: User 1:N Pet)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "missionsCompleted": {
+          "type": "number",
+          "description": "Number of missions completed by the user."
+        },
+        "badges": {
+          "type": "array",
+          "description": "List of badges earned by the user.",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "email"
+      ]
+    },
+    "Pet": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Pet",
+      "type": "object",
+      "description": "Represents a pet profile.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the pet."
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "Reference to the User who owns the pet. (Relationship: User 1:N Pet)"
+        },
+        "name": {
+          "type": "string",
+          "description": "Pet's name."
+        },
+        "species": {
+          "type": "string",
+          "description": "Pet's species (Dog/Cat/Bird)."
+        },
+        "breed": {
+          "type": "string",
+          "description": "Pet's breed."
+        },
+        "age": {
+          "type": "number",
+          "description": "Pet's age."
+        },
+        "gender": {
+          "type": "string",
+          "description": "Pet's gender."
+        },
+        "nutritionPlanId": {
+          "type": "string",
+          "description": "Reference to the NutritionPlan for the pet. (Relationship: NutritionPlan 1:1 Pet)"
+        },
+        "heatCycleData": {
+          "type": "string",
+          "description": "Data related to the pet's heat cycle (if applicable)."
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "URL of the pet's photo in Firebase Storage."
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "name",
+        "species",
+        "breed",
+        "age",
+        "gender",
+        "nutritionPlanId",
+        "photoURL"
+      ]
+    },
+    "NutritionPlan": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "NutritionPlan",
+      "type": "object",
+      "description": "Represents a nutrition plan for a specific pet.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the nutrition plan."
+        },
+        "species": {
+          "type": "string",
+          "description": "Species the nutrition plan is for (Dog/Cat/Bird)."
+        },
+        "breed": {
+          "type": "string",
+          "description": "Breed the nutrition plan is tailored for."
+        },
+        "ageRange": {
+          "type": "string",
+          "description": "Age range the nutrition plan is applicable to."
+        },
+        "recommendedFood": {
+          "type": "string",
+          "description": "Recommended food for the pet."
+        },
+        "portionSize": {
+          "type": "string",
+          "description": "Recommended portion size for each feeding."
+        }
+      },
+      "required": [
+        "id",
+        "species",
+        "breed",
+        "ageRange",
+        "recommendedFood",
+        "portionSize"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/marketplace_items/{marketplaceItemId}",
+        "definition": {
+          "entityName": "MarketplaceItem",
+          "schema": {
+            "$ref": "#/backend/entities/MarketplaceItem"
+          },
+          "description": "Stores marketplace items, including denormalized 'sellerId' for authorization independence.",
+          "params": [
+            {
+              "name": "marketplaceItemId",
+              "description": "The unique ID of the marketplace item."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user profiles and data.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique ID of the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/pets/{petId}",
+        "definition": {
+          "entityName": "Pet",
+          "schema": {
+            "$ref": "#/backend/entities/Pet"
+          },
+          "description": "Stores pet profiles and data.",
+          "params": [
+            {
+              "name": "petId",
+              "description": "The unique ID of the pet."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/nutritionPlans/{nutritionPlanId}",
+        "definition": {
+          "entityName": "NutritionPlan",
+          "schema": {
+            "$ref": "#/backend/entities/NutritionPlan"
+          },
+          "description": "Stores nutrition plans for pets.",
+          "params": [
+            {
+              "name": "nutritionPlanId",
+              "description": "The unique ID of the nutrition plan."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "This Firestore structure is designed to support the BreedBuddy's Pet Marketplace feature, prioritizing security, scalability, and ease of debugging. It follows the core design principles of Authorization Independence, Clarity of Intent, DBAC (Database-Based Access Control), and QAPs (Rules are Not Filters).\n\nAuthorization Independence is achieved through denormalization.  Specifically, the `sellerId` field within the `/marketplace_items/{marketplaceItemId}` collection serves as a denormalized attribute, enabling security rules to validate ownership without requiring `get()` calls to parent documents. This ensures atomic operations and simplifies debugging.  Additionally, the petSpeciesFocus array allows for secure filtering of marketplace items by pet type, avoiding the need to filter data within the security rules.\n\nStructural Segregation is implemented by using a single `marketplace_items` collection that houses all marketplace listings, and the `sellerId` attribute defines which user owns each item. This approach simplifies security rules.\n\nAccess Modeling employs path-based ownership for listings associated with users (`/marketplace_items/{marketplaceItemId}`). This structure facilitates straightforward security rules based on `request.auth.uid`.\n\nData Clarity is enhanced by using explicit field names and data types. The `type` field explicitly defines the category of the marketplace item. Predictable schema are enforced by requiring specific fields within each entity.  Radical Consistency is achieved through consistent naming conventions (e.g., `sellerId` for the item creator's ID).\n\nThe design supports the required QAPs by leveraging structural segregation. The `petSpeciesFocus` array in each `MarketplaceItem` allows secure filtering of listings based on pet species directly in the query, without needing to filter within the security rules themselves.\n\nThe contact/in-app messaging function mentioned will require a separate data structure, potentially under a /chats/{chatId}/messages collection, which is beyond the scope of this marketplace design but should also adhere to the same design principles."
+  }
+}
