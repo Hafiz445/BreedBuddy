@@ -33,6 +33,7 @@ const identifyPetBreedPrompt = ai.definePrompt({
   name: 'identifyPetBreedPrompt',
   input: {schema: IdentifyPetBreedInputSchema},
   output: {schema: IdentifyPetBreedOutputSchema},
+  model: 'googleai/gemini-2.5-flash',
   prompt: `You are an expert in pet breeds.
 
   Analyze the provided image and identify the species (Dog, Cat, or Bird) and breed of the pet in the photo.
