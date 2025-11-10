@@ -12,6 +12,7 @@ import {
   CookingPot,
   Map,
   User,
+  ShoppingBasket,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -24,6 +25,7 @@ const navItems = [
   { href: "/breed-identifier", label: "Breed Identifier", icon: Dog },
   { href: "/nutrition", label: "Nutrition", icon: CookingPot },
   { href: "/community", label: "Community", icon: Map },
+  { href: "/marketplace", label: "Marketplace", icon: ShoppingBasket },
   { href: "/profile", label: "Profile", icon: User },
 ];
 
@@ -52,7 +54,7 @@ export function MobileNav() {
               href={href}
               className={cn(
                 "mx-[-0.65rem] flex items-center gap-4 rounded-xl px-3 py-2 text-muted-foreground hover:text-foreground",
-                pathname === href && "bg-muted text-foreground"
+                pathname.startsWith(href) && href !== '/' || pathname === href ? "bg-muted text-foreground" : ""
               )}
             >
               <Icon className="h-5 w-5" />

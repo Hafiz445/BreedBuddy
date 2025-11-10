@@ -9,6 +9,7 @@ import {
   CookingPot,
   Map,
   User,
+  ShoppingBasket,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Badge } from "./ui/badge";
@@ -19,6 +20,7 @@ const navItems = [
   { href: "/breed-identifier", label: "Breed Identifier", icon: Dog },
   { href: "/nutrition", label: "Nutrition", icon: CookingPot },
   { href: "/community", label: "Community", icon: Map },
+  { href: "/marketplace", label: "Marketplace", icon: ShoppingBasket },
   { href: "/profile", label: "Profile", icon: User },
 ];
 
@@ -36,7 +38,7 @@ export default function MainNav({ className, ...props }: React.HTMLAttributes<HT
           href={href}
           className={cn(
             "flex items-center gap-3 rounded-lg px-3 py-3 text-muted-foreground transition-all hover:text-primary w-full",
-            pathname === href && "bg-muted text-primary"
+            pathname.startsWith(href) && href !== '/' || pathname === href ? "bg-muted text-primary" : ""
           )}
         >
           <Icon className="h-4 w-4" />
